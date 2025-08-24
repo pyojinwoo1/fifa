@@ -1,0 +1,10 @@
+node_modules
+node_modules/
+dist/
+build/
+.env
+.env.*
+Backend/.env.local
+Backend/serviceAccountKey.json
+my-app/.env
+my-app/.env.*
