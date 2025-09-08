@@ -74,19 +74,9 @@ const gridLayout = {
 
 // 강화 등급 이미지 매핑 객체
 const GRADE_IMAGES = {
-  1: 강화1,
-  2: 강화2,
-  3: 강화3,
-  4: 강화4,
-  5: 강화5,
-  6: 강화6,
-  7: 강화7,
-  8: 강화8,
-  9: 강화9,
-  10: 강화10,
-  11: 강화11,
-  12: 강화12,
-  13: 강화13,
+  1: 강화1, 2: 강화2, 3: 강화3, 4: 강화4, 5: 강화5,
+  6: 강화6, 7: 강화7, 8: 강화8, 9: 강화9, 10: 강화10,
+  11: 강화11, 12: 강화12, 13: 강화13,
 };
 
 const PlayerImage = ({ player }) => {
@@ -183,25 +173,44 @@ const SquadVisualizer = ({ ouid }) => {
   const [popupPlayer, setPopupPlayer] = useState(null); // 전체 player 객체 저장
 
   useEffect(() => {
-    if (!ouid) return;
+    if (!ouid) {
+      console.log('[SquadVisualizer] ouid 없음:', ouid);
+      return;
+    }
     const loadSquad = async () => {
       setLoading(true);
       setError("");
       try {
+        console.log('[SquadVisualizer] 요청 ouid:', ouid);
         const [matchHistory, playerMeta, positionMeta, seasonMeta] = await Promise.all([
           fetchMatchHistory(ouid, 50, 0, 1),
           getPlayerMeta(),
           getPositionMeta(),
           getSeasonMeta(),
         ]);
-        const match = matchHistory.matches[0];
-        const matchId = typeof match === "string" ? match : match.matchId;
-        const matchDetail = await fetchMatchDetail(matchId);
+        console.log('[SquadVisualizer] matchHistory:', matchHistory);
+        console.log('[SquadVisualizer] playerMeta:', playerMeta ? playerMeta.length : 0);
+        console.log('[SquadVisualizer] positionMeta:', positionMeta ? positionMeta.length : 0);
+        console.log('[SquadVisualizer] seasonMeta:', seasonMeta ? seasonMeta.length : 0);
 
-        const myInfo = matchDetail.matchInfo.find(
+        const match = matchHistory?.matches?.[0];
+        const matchId = typeof match === "string" ? match : match?.matchId;
+        console.log('[SquadVisualizer] match:', match);
+        console.log('[SquadVisualizer] matchId:', matchId);
+
+        if (!matchId) throw new Error("경기를 찾을 수 없습니다.");
+
+        const matchDetail = await fetchMatchDetail(matchId);
+        console.log('[SquadVisualizer] matchDetail:', matchDetail);
+
+        const myInfo = matchDetail?.matchInfo?.find(
           (info) => String(info.ouid) === String(ouid)
         );
-        if (!myInfo || !myInfo.player) throw new Error("스쿼드를 찾을 수 없습니다.");
+        console.log('[SquadVisualizer] myInfo:', myInfo);
+
+        if (!myInfo || !myInfo.player) {
+          throw new Error("스쿼드를 찾을 수 없습니다. (myInfo 없음 또는 player 없음)");
+        }
 
         const startingPlayers = myInfo.player
           .filter((p) => p.spPosition !== 28)
@@ -226,9 +235,11 @@ const SquadVisualizer = ({ ouid }) => {
               group,
             };
           });
+        console.log('[SquadVisualizer] startingPlayers:', startingPlayers);
 
         setSquad(startingPlayers);
       } catch (err) {
+        console.error("[SquadVisualizer] 스쿼드 로딩 실패:", err);
         setError("스쿼드를 불러오는 데 실패했습니다.");
       } finally {
         setLoading(false);

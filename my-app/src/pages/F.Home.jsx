@@ -1,9 +1,9 @@
 // src/pages/Fhome.jsx
-
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import AdBanner from "../components/AdBanner"; // 광고 컴포넌트 추가
 import logo1 from "../assets/logo1.png";
 import 공지1 from "../assets/공지1.png";
 import 공지2 from "../assets/공지2.png";
@@ -58,23 +58,40 @@ const Fhome = () => {
       >
         <source src="/122966-726547935_small.mp4" type="video/mp4" />
       </video>
+
       {/* 오버레이 */}
       <div
         className="fixed top-0 left-0 w-full h-full"
-        style={{
-          background: "rgba(24,24,28,0.7)",
-          zIndex: -1,
-          pointerEvents: "none",
-        }}
+        style={{ background: "rgba(24,24,28,0.7)", zIndex: -1, pointerEvents: "none" }}
       />
+
       {/* 실제 콘텐츠 */}
       <Header />
-      <div className="flex flex-col items-center mt-[20px] relative z-10">
+
+      {/* 좌측 광고 - xl 이상에서만 표시 */}
+      <div className="hidden xl:block fixed top-[120px] left-0 z-20">
+        <AdBanner
+          slot="5642502043" // SIDE-LEFT
+          style={{ display: "block", width: 160, height: 600, margin: "0 auto" }}
+        />
+      </div>
+
+      {/* 우측 광고 - xl 이상에서만 표시 */}
+      <div className="hidden xl:block fixed top-[120px] right-0 z-20">
+        <AdBanner
+          slot="6927895060" // SIDE-RIGHT
+          style={{ display: "block", width: 160, height: 600, margin: "0 auto" }}
+        />
+      </div>
+
+      {/* 닉네임 검색 */}
+      <div className="flex flex-col items-center mt-[40px] relative z-10 px-2 sm:px-0">
         <img
           src={logo1}
           alt="FC NOVA 메인 로고"
           className="w-60 sm:w-72 md:w-80 lg:w-96 mb-[-70px] md:mb-[-70px] lg:mb-[-100px]"
         />
+
         <div className="w-full max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl flex shadow-lg rounded-[20px] md:rounded-[30px] overflow-hidden bg-black border-[2px] md:border-[3px] border-green-500 mt-4 mx-4">
           <form onSubmit={handleSubmit} className="flex w-full">
             <input
@@ -93,186 +110,131 @@ const Fhome = () => {
             </button>
           </form>
         </div>
-        <div className="w-full flex flex-col items-center mt-10 sm:mt-12">
-          {/* 공지 영역 */}
+
+        {/* 닉네임 검색창 바로 아래로 상단 배너 광고 배치 */}
+        <div className="flex justify-center mt-4 mb-2 z-10 w-full px-2">
           <div
             className="
-              grid 
-              gap-3
-              grid-cols-1 
-              sm:grid-cols-2 
-              lg:grid-cols-4 
-              w-full 
-              max-w-[1140px]
-              px-2 
-              md:px-4 
-              justify-center
-              items-stretch
-              "
+              w-full
+              min-w-[300px]
+              max-w-[360px]       /* 모바일 */
+              sm:max-w-[468px]    /* 작은 태블릿 */
+              md:max-w-[728px]    /* 태블릿/중간 화면 */
+              lg:max-w-[900px]    /* 소형 데스크탑 */
+              xl:max-w-[970px]    /* 데스크탑 최대폭 */
+            "
+            style={{
+              height: "auto",
+              minHeight: 60,
+              maxHeight: 100,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
           >
-            {/* 공지1 */}
-            <a
-              href="https://fconline.nexon.com/news/notice/view?n4articlesn=5523"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-[#18181c] rounded-2xl shadow-md overflow-hidden border border-[#222] hover:shadow-lg transition hover:scale-105"
-            >
-              <img
-                src={공지1}
-                alt="공지 이미지"
-                className="w-full h-32 sm:h-36 md:h-40 object-cover object-center"
-              />
-              <div className="px-4 md:px-5 pt-2 md:pt-4 pb-2 md:pb-3">
-                <div className="text-white text-base font-semibold leading-tight mb-1 md:mb-2 line-clamp-2">
-                  8/7(목) 정기점검 (오전 2시 ~ 오후 1시)
-                </div>
-                <div className="text-[#bdbdbd] text-sm leading-snug mb-2 md:mb-4 line-clamp-3">
-                  8/7(목)에는 아래 작업을 진행하기 위해 정기점검이 장시간 진행될 예정입니다. 정기점검이 안정적으로 종료될 수 있도록 최선을 다해 노력하겠습니다.
-                  안정적인 게임 서비스를 제공해드리기 위한 시스템 서버 안정화 작업
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#36d399] text-xs font-semibold">점검</span>
-                  <span className="text-[#bdbdbd] text-xs">2025.08.05</span>
-                </div>
-              </div>
-            </a>
-            {/* 공지2 */}
-            <a
-              href="https://fconline.nexon.com/news/notice/view?n4articlesn=5511"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-[#18181c] rounded-2xl shadow-md overflow-hidden border border-[#222] hover:shadow-lg transition hover:scale-105"
-            >
-              <img
-                src={공지2}
-                alt="공지 이미지"
-                className="w-full h-32 sm:h-36 md:h-40 object-cover object-center"
-              />
-              <div className="px-4 md:px-5 pt-2 md:pt-4 pb-2 md:pb-3">
-                <div className="text-white text-base font-semibold leading-tight mb-1 md:mb-2 line-clamp-2">
-                  8월 주요 업데이트 사전 안내
-                </div>
-                <div className="text-[#bdbdbd] text-sm leading-snug mb-2 md:mb-4 line-clamp-3">
-                  안녕하세요. FC ONLINE입니다.
-                  선수 강화 단계별 혜택 개편, 신규 콘텐츠를 포함한 8월 업데이트에 대해 사전 안내 드립니다.
-                  ■ 강화 단계별 혜택 개편 안내
-                  · (모든 클래스) 5강부터 일반 특성을 획득할 수 있습니다.
-                  과거 출시 클래스를 포함한 모든 클래스는 8월 업데이트 이후 5강만 달성해도 일반 특성 1종을 획득할 수 있게 됩니다.
-                  8강에 부여되었던 일반 특성 획득 혜택을 5강에 배치함으로써 많은 구단주님들이 적극적으로 활용하고 계시는 5~7강 단계 선수에 대한 플레이 경험을 개선하고자 합니다.
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#36d399] text-xs font-semibold">공지</span>
-                  <span className="text-[#bdbdbd] text-xs">2025.07.29</span>
-                </div>
-              </div>
-            </a>
-            {/* 공지3 */}
-            <a
-              href="https://fconline.nexon.com/news/notice/view?n4articlesn=5499"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-[#18181c] rounded-2xl shadow-md overflow-hidden border border-[#222] hover:shadow-lg transition hover:scale-105"
-            >
-              <img
-                src={공지3}
-                alt="공지 이미지"
-                className="w-full h-32 sm:h-36 md:h-40 object-cover object-center"
-              />
-              <div className="px-4 md:px-5 pt-2 md:pt-4 pb-2 md:pb-3">
-                <div className="text-white text-base font-semibold leading-tight mb-1 md:mb-2 line-clamp-2">
-                  11th Next Field 업데이트 이후 조정 예정 사항 사전 안내
-                </div>
-                <div className="text-[#bdbdbd] text-sm leading-snug mb-2 md:mb-4 line-clamp-3">
-                  안녕하세요 FC온라인 Gameplay 팀입니다.
-                  2025년 6월 26일 적용된 11th Next Field 업데이트 이후, 많은 구단주님들께서 큰 관심을 보내주신 점 진심으로 감사드립니다.
-                  많은 관심과 애정만큼, 다양한 의견과 우려의 메시지를 보내 주고 계시며, Gameplay팀은 그 목소리에 깊이 공감하고 있습니다.
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#36d399] text-xs font-semibold">공지</span>
-                  <span className="text-[#bdbdbd] text-xs">2025.07.17</span>
-                </div>
-              </div>
-            </a>
-            {/* 공지4 */}
-            <a
-              href="https://fconline.nexon.com/news/notice/view?n4articlesn=5498"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block bg-[#18181c] rounded-2xl shadow-md overflow-hidden border border-[#222] hover:shadow-lg transition hover:scale-105"
-            >
-              <img
-                src={공지4}
-                alt="공지 이미지"
-                className="w-full h-32 sm:h-36 md:h-40 object-cover object-center"
-              />
-              <div className="px-4 md:px-5 pt-2 md:pt-4 pb-2 md:pb-3">
-                <div className="text-white text-base font-semibold leading-tight mb-1 md:mb-2 line-clamp-2">
-                  7/17(목) 공식경기 비정상 플레이 이용자 제재 안내
-                </div>
-                <div className="text-[#bdbdbd] text-sm leading-snug mb-2 md:mb-4 line-clamp-3">
-                  안녕하세요. GM거너스입니다.
-                  공식경기에서 의도적인 접속 끊김을 비정상적으로 활용한 계정이 확인되어
-                  운영 정책에 따라 게임 이용 제한을 적용하였습니다.
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#36d399] text-xs font-semibold">공지</span>
-                  <span className="text-[#bdbdbd] text-xs">2025-07-17</span>
-                </div>
-              </div>
-            </a>
+            <AdBanner
+              slot="6520469443" // BIG-BANNER
+              style={{
+                display: "block",
+                width: "100%",
+                minHeight: 60,
+                maxHeight: 90,
+                margin: "0 auto",
+              }}
+            />
           </div>
+        </div>
+
+        {/* 공지 영역 */}
+        <div className="w-full flex flex-col items-center mt-10 sm:mt-12">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-[70%] px-2 md:px-4 justify-center items-stretch">
+            {[공지1, 공지2, 공지3, 공지4].map((img, i) => {
+              const links = [
+                "https://fconline.nexon.com/news/notice/view?n4ArticleSN=5576&n4PageNo=1&strSearch=&emSearchType=Title&n4ArticleCategorySN=1&n4ArticleCategory2SN=0&_=1757290375365",
+                "https://fconline.nexon.com/news/notice/view?n4ArticleSN=5572&n4PageNo=1&strSearch=&emSearchType=Title&n4ArticleCategorySN=1&n4ArticleCategory2SN=0&_=1757290516269",
+                "https://fconline.nexon.com/news/notice/view?n4ArticleSN=5544&n4PageNo=1&strSearch=&emSearchType=Title&n4ArticleCategorySN=1&n4ArticleCategory2SN=0&_=1757290606173",
+                "https://fconline.nexon.com/news/notice/view?n4ArticleSN=2729&n4PageNo=1&strSearch=&emSearchType=Title&n4ArticleCategorySN=1&n4ArticleCategory2SN=0&_=1757290666289",
+              ];
+              const titles = [
+                "(이벤트 시작 시간 변경) ICONS MATCH 레전드 출석부 이벤트 사전 안내",
+                "[9/4(목) 갱신] 9월 유료화 상품 판매 안내",
+                "(수정) 2025 NEXON ICONS MATCH 티켓 당첨자 대상 티켓 수령 방법 안내",
+                "9/4(목) 현재 발생 중인 오류 안내",
+              ];
+              const contents = [
+                "안녕하세요. GM 리버풀입니다. (9/3(수) 오후 6시 4분에 추가된 내용입니다.) ICONS MATCH 레전드 출석부 이벤트 시작 시간이 아래와 같이 변경되었습니다.",
+                "안녕하세요. GM 리버풀입니다. 9월 4일(목) 판매중인 유료화 상품을 안내드립니다. 하단에 안내 드리는 내용을 참고하시고, 신규 출시된 유료화 상품명과 상품별 판매 위치를 확인해 주시기 바랍니다.",
+                "안녕하세요. GM 네로입니다. FC 온라인 공식 홈페이지에서 진행된 이벤트를 통해, 2025 NEXON ICONS MATCH 티켓에 당첨되신 구단주님께 티켓 현장 수령 방법 안내드립니다",
+                "안녕하세요. GM 비올라입니다. 현재 발생 중인 오류들을 안내 드립니다. 게임 내 오류로 인해 게임 이용에 불편을 끼쳐드려 죄송합니다.",
+              ];
+              const labels = ["공지", "공지", "공지", "공지"];
+              const dates = ["2025.09.02", "2025.09.01", "2025.08.25", "2025.09.01"];
+
+              return (
+                <a
+                  key={i}
+                  href={links[i]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block bg-[#18181c] rounded-2xl shadow-md overflow-hidden border border-[#222] hover:shadow-lg transition hover:scale-105"
+                >
+                  <img src={img} alt={`공지${i + 1}`} className="w-full h-32 sm:h-36 md:h-40 object-cover object-center" />
+                  <div className="px-4 md:px-5 pt-2 md:pt-4 pb-2 md:pb-3">
+                    <div className="text-white text-base font-semibold leading-tight mb-1 md:mb-2 line-clamp-2">
+                      {titles[i]}
+                    </div>
+                    <div className="text-[#bdbdbd] text-sm leading-snug mb-2 md:mb-4 line-clamp-3">
+                      {contents[i]}
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#36d399] text-xs font-semibold">{labels[i]}</span>
+                      <span className="text-[#bdbdbd] text-xs">{dates[i]}</span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
           {/* 배너 영역 */}
-          <div className="w-full flex flex-wrap justify-center gap-2 mt-8 md:mt-12 mb-4 md:mb-1 px-1">
-            {/* 한 행에 4개, 모바일-테블릿에선 자동 줄바꿈 */}
+          <div className="w-[70%] max-w-[80%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-8 md:mt-12 px-2">
             {[배너1, 배너2, 배너3, 배너4].map((bnr, i) => (
               <a
                 key={i}
-                href={
-                  [
-                    "https://events.fconline.nexon.com/250619/iconmatch?utm_source=pc&utm_medium=list&utm_campaign=250619_iconmatch",
-                    "https://fconline.nexon.com/news/events/view?n4ArticleSN=2978",
-                    "https://shop.fconline.nexon.com/events/250731/IMPass?utm_source=pc&utm_medium=main&utm_campaign=250731_IMPASS1",
-                    "https://events.fconline.nexon.com/250731/rename?utm_source=pc&utm_medium=main&utm_campaign=250731_rename",
-                  ][i]
-                }
+                href={[
+                  "https://events.fconline.nexon.com/250904/Gift?utm_source=pc&utm_medium=list&utm_campaign=250904_gift",
+                  "https://events.fconline.nexon.com/250904/Attend?utm_source=pc&utm_medium=list&utm_campaign=250904_Attend",
+                  "https://events.fconline.nexon.com/collabo250904/collabo?utm_source=pc&utm_medium=boardThumb&utm_campaign=250904_collabo",
+                  "https://shop.fconline.nexon.com/Events/250904/LunarRabbitMarket?utm_source=pc&utm_medium=main&utm_campaign=250904_rabbitsss",
+                ][i]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-shrink-0"
               >
-                <img
-                  src={bnr}
-                  alt={`배너${i + 1}`}
-                  className="h-12 sm:h-14 md:h-16 rounded-lg shadow-md hover:scale-105 transition w-auto"
-                />
+                <img src={bnr} alt={`배너${i + 1}`} className="w-full h-auto rounded-lg shadow-md hover:scale-105 transition" />
               </a>
             ))}
           </div>
-          <div className="w-full flex flex-wrap justify-center gap-2 mt-0 mb-8 md:mb-12 px-1">
+
+          <div className="w-[70%] max-w-[80%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 mb-8 md:mb-12 px-2">
             {[배너5, 배너6, 배너7, 배너8].map((bnr, i) => (
               <a
                 key={i}
-                href={
-                  [
-                    "https://events.fconline.nexon.com/250626/attend?utm_source=pc&utm_medium=main&utm_campaign=250626_attend",
-                    "https://events.fconline.nexon.com/250724/Challenge?utm_source=pc&utm_medium=main&utm_campaign=250724_challenge",
-                    "https://shop.fconline.nexon.com/Events/250724/SummerSnowball?utm_source=pc&utm_medium=main&utm_campaign=250724_coolcoolfesta",
-                    "https://events.fconline.nexon.com/250710/iconsmatch?utm_source=pc&utm_medium=list&utm_campaign=250710_iconsmatch5",
-                  ][i]
-                }
+                href={[
+                  "https://fconline.nexon.com/news/notice/view?n4ArticleSN=5578",
+                  "https://fconline.nexon.com/news/notice/view?n4ArticleSN=5557",
+                  "https://events.fconline.nexon.com/EventsCalendar/Calendar?utm_source=pc&utm_medium=boardThumb&utm_campaign=250901_Calendar",
+                  "https://events.fconline.nexon.com/250828/Integration?utm_source=pc&utm_medium=main&utm_campaign=250828_godofgold",
+                ][i]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-shrink-0"
               >
-                <img
-                  src={bnr}
-                  alt={`배너${i + 5}`}
-                  className="h-12 sm:h-14 md:h-16 rounded-lg shadow-md hover:scale-105 transition w-auto"
-                />
+                <img src={bnr} alt={`배너${i + 5}`} className="w-full h-auto rounded-lg shadow-md hover:scale-105 transition" />
               </a>
             ))}
           </div>
         </div>
       </div>
+
       <main className="flex-1 flex flex-col items-center"></main>
       <Footer />
     </div>
@@ -280,4 +242,3 @@ const Fhome = () => {
 };
 
 export default Fhome;
-

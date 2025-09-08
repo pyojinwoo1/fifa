@@ -3,8 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PlayerDetail from "../components/PlayerDetail";
+import AdBanner from "../components/AdBanner"; // 광고 컴포넌트
 
-// 스켈레톤 반응형(동일)
+// 스켈레톤 반응형
 const PlayerDetailSkeleton = () => (
   <div className="w-full max-w-5xl mx-auto flex flex-col gap-4">
     <div className="flex flex-col md:flex-row gap-3 md:gap-4">
@@ -55,18 +56,17 @@ const PlayerDetailSkeleton = () => (
   </div>
 );
 
-// "유저없음" 결과 이쁜 메시지 컴포넌트
+// "유저없음" 메시지 컴포넌트
 const NotFoundUser = ({ onHome }) => (
   <div
     className="flex flex-col items-center justify-center w-full min-h-[380px]
       bg-gradient-to-br from-neutral-900/80 via-slate-900/80 to-black/80
       rounded-2xl border border-white/10 shadow-[0_2px_32px_2px_rgba(128,180,190,0.06)]
-      px-8 py-10 mb-12 relative
-    "
+      px-8 py-10 mb-12 relative"
     style={{
       backdropFilter: "blur(8px)",
       WebkitBackdropFilter: "blur(8px)",
-      boxShadow: "0 8px 42px 7px rgba(0,110,150,0.13)"
+      boxShadow: "0 8px 42px 7px rgba(0,110,150,0.13)",
     }}
   >
     <div className="mb-4 animate-bounce text-5xl md:text-7xl">😓</div>
@@ -74,7 +74,8 @@ const NotFoundUser = ({ onHome }) => (
       유저 정보를<br />찾을 수 없습니다
     </div>
     <div className="text-md md:text-lg text-sky-100/80 mb-6 text-center max-w-md">
-      입력한 닉네임에 해당하는 유저를 찾을 수 없어요.<br />
+      입력한 닉네임에 해당하는 유저를 찾을 수 없어요.
+      <br />
       <span className="text-sky-300/80 font-semibold">닉네임이 정확한지 다시 확인해보세요.</span>
     </div>
     <button
@@ -108,7 +109,7 @@ const SearchResult = () => {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      {/* 움직이는 비디오 배경 */}
+      {/* 배경 비디오 */}
       <video
         autoPlay
         loop
@@ -120,20 +121,64 @@ const SearchResult = () => {
       </video>
       <div
         className="fixed top-0 left-0 w-full h-full"
-        style={{
-          background: "rgba(24,24,28,0.7)",
-          zIndex: 0,
-          pointerEvents: "none",
-        }}
+        style={{ background: "rgba(24,24,28,0.7)", zIndex: 0, pointerEvents: "none" }}
       />
+
       <Header />
-      {/* 메인 컨텐츠에 충분한 상단 마진 추가! */}
-      <main className="flex-1 flex flex-col items-center w-full px-2"
-            style={{ minHeight: "60vh" }}>
-        <div className="w-full max-w-4xl mx-auto flex flex-col items-center mt-24 md:mt-28 z-10">
-          {error && (
-            <NotFoundUser onHome={() => window.location.href = '/'} />
-          )}
+
+      {/* 상단 광고 영역 너비 및 높이 조절 - 반응형 */}
+      <div className="flex justify-center mt-16 mb-2 z-10 w-full px-2">
+        <div
+          className="
+            w-full
+            min-w-[300px]
+            max-w-[360px]    /* 모바일 */
+            sm:max-w-[468px] /* 작은 태블릿 */
+            md:max-w-[728px] /* 태블릿/중간 화면 */
+            lg:max-w-[900px] /* 소형 데스크탑 */
+            xl:max-w-[970px] /* 데스크탑 최대폭 */
+          "
+          style={{
+            height: "auto",
+            minHeight: 60,
+            maxHeight: 100, // 데스크탑에서 충분한 높이
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <AdBanner
+            slot="6520469443"
+            style={{
+              display: "block",
+              width: "100%",
+              minHeight: 60,
+              maxHeight: 90,
+              margin: "0 auto",
+            }}
+          />
+        </div>
+      </div>
+
+      <main className="flex-1 flex flex-col items-center w-full px-2" style={{ minHeight: "60vh" }}>
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center mt-24 md:mt-28 z-10 relative">
+          {/* 좌측 광고 - xl 이상에서만 표시 */}
+          <div className="hidden xl:block fixed top-[120px] left-0 z-20">
+            <AdBanner
+              slot="5642502043" // SIDE-LEFT
+              style={{ display: "block", width: 160, height: 600, margin: "0 auto" }}
+            />
+          </div>
+
+          {/* 우측 광고 - xl 이상에서만 표시 */}
+          <div className="hidden xl:block fixed top-[120px] right-0 z-20">
+            <AdBanner
+              slot="6927895060" // SIDE-RIGHT
+              style={{ display: "block", width: 160, height: 600, margin: "0 auto" }}
+            />
+          </div>
+
+          {error && <NotFoundUser onHome={() => (window.location.href = "/")} />}
           {!error && !userInfo && (
             <div className="text-white mb-10 w-full max-w-6xl mx-auto">
               <PlayerDetailSkeleton />
@@ -146,6 +191,7 @@ const SearchResult = () => {
           )}
         </div>
       </main>
+
       <Footer className="mt-auto z-10" />
     </div>
   );

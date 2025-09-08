@@ -10,13 +10,14 @@ import {
   limit,
   onSnapshot,
 } from "firebase/firestore";
+import AdBanner from "../components/AdBanner"; // 광고 컴포넌트
 
-const categories = ["점검", "공지", "이벤트"];
+const categories = ["공지", "점검", "이벤트"];
 
 export default function FCNews() {
   const [selectedCat, setSelectedCat] = useState("점검");
-  const [rows, setRows] = useState([]);         // Firestore에서 읽어온 글들
-  const [openId, setOpenId] = useState(null);   // 모달 오픈용
+  const [rows, setRows] = useState([]); // Firestore에서 읽어온 글들
+  const [openId, setOpenId] = useState(null); // 모달 오픈용
   const [loading, setLoading] = useState(true);
 
   // 카테고리 변경 시 실시간 구독
@@ -46,10 +47,7 @@ export default function FCNews() {
   const openDetail = (id) => setOpenId(id);
   const closeDetail = () => setOpenId(null);
 
-  const selected = useMemo(
-    () => rows.find((r) => r.id === openId),
-    [rows, openId]
-  );
+  const selected = useMemo(() => rows.find((r) => r.id === openId), [rows, openId]);
 
   return (
     <div className="min-h-screen flex flex-col relative">
@@ -71,8 +69,59 @@ export default function FCNews() {
       />
       <Header />
 
-      <main className="flex-1 flex flex-col items-center pt-24 relative z-10 text-black px-2 sm:px-4">
-        <div className="w-full max-w-4xl flex flex-col items-center">
+      {/* 상단 광고 배너 - 반응형 크기, 위치 이쁘게 */}
+      <div className="flex justify-center mt-16 mb-2 z-10 w-full px-2">
+        <div
+          className="
+            w-full
+            min-w-[300px]
+            max-w-[360px]      /* 모바일 */
+            sm:max-w-[468px]   /* 작은 태블릿 */
+            md:max-w-[728px]   /* 태블릿/중간 화면 */
+            lg:max-w-[900px]   /* 소형 데스크탑 */
+            xl:max-w-[970px]   /* 데스크탑 최대폭 */
+          "
+          style={{
+            height: "auto",
+            minHeight: 60,
+            maxHeight: 100,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <AdBanner
+            slot="6520469443" // BIG-BANNER
+            style={{
+              display: "block",
+              width: "100%",
+              minHeight: 60,
+              maxHeight: 90,
+              margin: "0 auto",
+            }}
+          />
+        </div>
+      </div>
+
+      <main className="flex-1 flex flex-col items-center pt-20 relative z-10 text-black px-2 sm:px-4">
+        <div className="w-full max-w-4xl flex flex-col items-center relative">
+
+          {/* 좌측 광고 - xl 이상에서만 표시 */}
+          <div className="hidden xl:block fixed top-[120px] left-0 z-20">
+            <AdBanner
+              slot="5642502043" // SIDE-LEFT
+              style={{ display: "block", width: 160, height: 600, margin: "0 auto" }}
+            />
+          </div>
+
+          {/* 우측 광고 - xl 이상에서만 표시 */}
+          <div className="hidden xl:block fixed top-[120px] right-0 z-20">
+            <AdBanner
+              slot="6927895060" // SIDE-RIGHT
+              style={{ display: "block", width: 160, height: 600, margin: "0 auto" }}
+            />
+          </div>
+
           {/* 카테고리 탭 */}
           <div className="flex gap-3 mb-10 text-sm sm:text-base">
             {categories.map((cat) => (
@@ -169,15 +218,12 @@ function NoticeDetail({ notice }) {
   if (!notice) return null;
 
   // 관리자에서 저장한 필드 이름 중 아무거나 대응: contentHtml | content | bodyHtml
-  const html =
-    notice.contentHtml || notice.content || notice.bodyHtml || "";
+  const html = notice.contentHtml || notice.content || notice.bodyHtml || "";
 
   return (
     <section>
       <h2 className="text-2xl sm:text-3xl font-bold mb-4">{notice.title}</h2>
-      <time className="block text-gray-500 mb-3 text-sm sm:text-base">
-        {fmtDate(notice.createdAt)}
-      </time>
+      <time className="block text-gray-500 mb-3 text-sm sm:text-base">{fmtDate(notice.createdAt)}</time>
 
       {/* 필요 시 DOMPurify로 sanitize 가능 */}
       <div

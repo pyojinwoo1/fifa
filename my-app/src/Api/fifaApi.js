@@ -77,7 +77,7 @@ export const fetchMatchDetail = async (matchid) => {
 };
 
 // 경기 히스토리
-export const fetchMatchHistory = async (ouid, matchType, offset = 0, limit = 10) => {
+export const fetchMatchHistory = async (ouid, matchType, offset = 0, limit = 50) => {
   const res = await fetch(
     `${BASE_URL}/matches?ouid=${encodeURIComponent(String(ouid))}&matchtype=${matchType}&offset=${offset}&limit=${limit}`
   );
